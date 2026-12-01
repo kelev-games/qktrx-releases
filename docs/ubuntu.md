@@ -12,8 +12,8 @@ setup instructions. The team will help you connect Ubuntu’s package manager
 
 ## Installing or updating
 
-For the 0.1.3 beta, a host operator needs to install the updated qktrx
-archive keyring. If APT reports a missing public key, ask the operator to
+If you're upgrading from 0.1.2, a host operator needs to install the updated
+qktrx archive keyring. If APT reports a missing public key, ask the operator to
 refresh the keyring using the team’s verified setup instructions.
 
 Before updating from 0.1.2, back up maps that use the retired Gate exit
@@ -30,7 +30,7 @@ sudo apt-get install qktrx
 ```
 
 When it finishes, open **qktrx** from your apps menu. The current beta is
-**0.1.3**.
+**0.1.4**.
 
 If Ubuntu says it can’t find qktrx, check with your qktrx contact that the
 tester channel is set up. If it says **401 Unauthorized**, ask them to check
