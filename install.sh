@@ -294,7 +294,7 @@ if (import.meta.main) {
 }
 QKTRX_MIGRATION
   "$bun" --no-env-file "$work/qktrx-migration.mts" "$agent"
-  printf '%s\n' "Your MCP host will use the update the next time it starts the server."
+  printf '%s\n' "Direct MCP setups updated here will use the new companion the next time the host starts the server."
 }
 
 main "$@"
