@@ -1,6 +1,6 @@
 cask "qktrx" do
-  version "0.1.3"
-  sha256 "35069b09c222ee923236434978161a14dc0efeb9068d0214121e26359a84bffe"
+  version "0.1.4"
+  sha256 "5153ac59008783b6ba4216116ac007934bf7d08e08d7f0a1df40f59d60c67f10"
 
   url "https://github.com/kelev-games/qktrx-releases/releases/download/v#{version}/qktrx-#{version}-darwin-arm64.dmg"
   name "qktrx"
