@@ -7,30 +7,26 @@ can use [the editor](../README.md) on its own.
 
 ## Get set up
 
-qktrx **0.1.5** requires Agent Tools **0.1.8 or newer**. Use the public installer on an Apple silicon Mac or x86-64 Ubuntu computer. It selects the latest published CLI and MCP package.
+qktrx **0.1.5** requires Agent Tools **0.1.8 or newer**. Install [Bun 1.3.10](https://bun.com/docs/installation) on an Apple silicon Mac or x86-64 Ubuntu computer, then run the public installer. It selects the latest published CLI and MCP package.
 
 ```sh
 curl -fsSL https://kelevgames.com/qktrx/install-tools.sh | sh
 ```
 
-Run `qktrx-agent --version` to verify the installed version. Start a new session after updating an MCP plugin.
+Run `~/.local/bin/qktrx-agent --version` to verify the installed version. Open qktrx and a course on the same computer. Start a new session after updating an MCP plugin.
+
+### Older editor versions
 
 For editor **0.1.4**, the matching release is [Agent Tools 0.1.7](https://github.com/kelev-games/qktrx-releases/releases/tag/companion-v0.1.7).
 For editor **0.1.3**, use [companion 0.1.6](https://github.com/kelev-games/qktrx-releases/releases/tag/companion-v0.1.6).
 If your editor is still on **0.1.2**, use [companion 0.1.5](https://github.com/kelev-games/qktrx-releases/releases/tag/companion-v0.1.5).
-These versions use Bun 1.3.10.
-
-1. [Install Bun](https://bun.com/docs/installation).
-2. Run the installer above. Its current package is in `~/.local/share/qktrx/current`.
-3. Open qktrx on the same computer and open a course.
+For these older editors, install Bun 1.3.10, download the archive and `SHA256SUMS` from the matching release above, verify the archive, and extract it into a folder you can keep. Use that folder in the commands below.
 
 ## Add the companion to Codex
 
-In Terminal, go to the installed package folder, the one that contains
-`qktrx-agent`. Run these two commands.
+In Terminal, go to `~/.local/share/qktrx/current` after using the public installer, or go to your extracted package folder. Then run:
 
 ```sh
-cd ~/.local/share/qktrx/current
 codex plugin marketplace add "$PWD"
 codex plugin add qktrx@qktrx-codex
 ```
