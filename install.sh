@@ -48,11 +48,10 @@ function compareAgentToolsVersions(a, b) {
 }
 
 // desktop/updates/public-agent-tools.mts
-async function latestAgentToolsVersion(request = fetch) {
-  const signal = AbortSignal.timeout(1e4);
+async function latestAgentToolsVersion(request = fetch, deadline) {
   let latest = null;
   for (let page = 1;; page++) {
-    const response = await request(`https://api.github.com/repos/kelev-games/qktrx-releases/releases?per_page=100&page=${page}`, { signal });
+    const response = await request(`https://api.github.com/repos/kelev-games/qktrx-releases/releases?per_page=100&page=${page}`, { signal: deadline ?? AbortSignal.timeout(15000) });
     if (!response.ok)
       throw Error(`Could not check Agent Tools releases (HTTP ${response.status}).`);
     const data = await response.json();
