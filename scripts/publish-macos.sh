@@ -33,6 +33,22 @@ jq -e --arg version "$version" --arg run "$run_id" --arg attempt "$attempt" \
   (.artifacts.zip | artifact($base + ".zip"))
 ' manifest.json >/dev/null
 
+# Bind signed qualification to the ZIP and ensure its tested tools are still publicly installable.
+jq -e --arg version "$version" '
+  .artifacts.zip.sha256 as $zip | .agentTools |
+  .candidateVersion == $version and .candidateZipSha256 == $zip and
+  (.productionZipSha256 | test("^[a-f0-9]{64}$")) and
+  ([.installedVersion,.bundledVersion,.upgradedFrom] | all(test("^[0-9]+[.][0-9]+[.][0-9]+$"))) and
+  ((.installedVersion | split(".") | map(tonumber)) >= (.bundledVersion | split(".") | map(tonumber))) and
+  ((.upgradedFrom | split(".") | map(tonumber)) < (.installedVersion | split(".") | map(tonumber)))
+' manifest.json >/dev/null
+tools_version="$(jq -r '.agentTools.installedVersion' manifest.json)"
+curl -fsSL "https://api.github.com/repos/$repo/releases/tags/companion-v$tools_version" |
+  jq -e --arg archive "qktrx-companion-$tools_version-macos-linux.tar.gz" '
+    .draft == false and (.assets | any(.name == $archive and .state == "uploaded")) and
+    (.assets | any(.name == "SHA256SUMS" and .state == "uploaded"))
+  ' >/dev/null
+
 for kind in dmg zip; do
   file="$base.$kind"
   gcloud storage cat "$prefix/$file" > "$file"
