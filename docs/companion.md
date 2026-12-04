@@ -7,22 +7,30 @@ can use [the editor](../README.md) on its own.
 
 ## Get set up
 
-Use companion **0.1.7** with qktrx **0.1.4** on a Mac or Ubuntu computer.
+qktrx **0.1.5** requires Agent Tools **0.1.8 or newer**. Use the public installer on an Apple silicon Mac or x86-64 Ubuntu computer. It selects the latest published CLI and MCP package.
+
+```sh
+curl -fsSL https://kelevgames.com/qktrx/install-tools.sh | sh
+```
+
+Run `qktrx-agent --version` to verify the installed version. Start a new session after updating an MCP plugin.
+
+For editor **0.1.4**, the matching release is [Agent Tools 0.1.7](https://github.com/kelev-games/qktrx-releases/releases/tag/companion-v0.1.7).
 For editor **0.1.3**, use [companion 0.1.6](https://github.com/kelev-games/qktrx-releases/releases/tag/companion-v0.1.6).
 If your editor is still on **0.1.2**, use [companion 0.1.5](https://github.com/kelev-games/qktrx-releases/releases/tag/companion-v0.1.5).
 These versions use Bun 1.3.10.
 
 1. [Install Bun](https://bun.com/docs/installation).
-2. [Download the companion](https://github.com/kelev-games/qktrx-releases/releases/download/companion-v0.1.7/qktrx-companion-0.1.7-macos-linux.tar.gz)
-   and extract it to a folder you can keep.
+2. Run the installer above. Its current package is in `~/.local/share/qktrx/current`.
 3. Open qktrx on the same computer and open a course.
 
 ## Add the companion to Codex
 
-In Terminal, go to the folder you extracted, the one that contains
+In Terminal, go to the installed package folder, the one that contains
 `qktrx-agent`. Run these two commands.
 
 ```sh
+cd ~/.local/share/qktrx/current
 codex plugin marketplace add "$PWD"
 codex plugin add qktrx@qktrx-codex
 ```
