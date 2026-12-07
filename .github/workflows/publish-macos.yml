@@ -1,8 +1,13 @@
 name: Publish QA-approved macOS candidate
 
+run-name: ${{ inputs.operator_request && format('Editor operator {0}', inputs.operator_request) || github.workflow }}
 on:
   workflow_dispatch:
     inputs:
+      operator_request:
+        description: Optional unique dispatch identifier for operator recovery
+        required: false
+        type: string
       version:
         description: Exact signed candidate version
         required: true
